@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "folder": "activation-calculator",
+      "title": "KoCleo旧版系统激活码计算",
+      "type": "project",
+      "entry": "index.html",
+      "description": "输入 App 显示的序列号，一键换算出对应的激活码。带本地计算记录，点击历史条目可回填复算，数据只存在浏览器本地。",
+      "tags": ["工具", "计算器", "本地存储"],
+      "fileCount": 3,
+      "mtime": 1764316800
+    }
+  ]
+}
