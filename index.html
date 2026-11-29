@@ -48,6 +48,7 @@
       radial-gradient(ellipse 55% 40% at 105% 35%, rgba(255, 183, 197, .09), transparent 70%),
       var(--bg-0);
     min-height: 100vh;
+    min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     transition: background .5s, color .5s, opacity .28s var(--ease), transform .28s var(--ease);
@@ -88,22 +89,60 @@
   @media (pointer: fine) { .cursor-glow { opacity: .55; } }
   body[data-m-cursor="off"] .cursor-glow { display: none; }
 
-  .topnav {
-    position: sticky; top: 0; z-index: 50;
+  #shelf-view {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    animation: shelfIn .34s var(--ease) both;
+  }
+  @keyframes shelfIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .shelf-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     background: rgba(10, 7, 16, .72);
     backdrop-filter: saturate(1.5) blur(18px);
     -webkit-backdrop-filter: saturate(1.5) blur(18px);
     border-bottom: 1px solid var(--line);
+    padding: 17px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
   }
-  html[data-theme="light"] .topnav { background: rgba(251, 245, 247, .78); }
+  html[data-theme="light"] .shelf-header { background: rgba(251, 245, 247, .78); }
   .nav-inner {
-    max-width: 1240px; margin: 0 auto; padding: 0 28px; height: 62px;
-    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
-  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
   .logo-mark {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
     background: linear-gradient(135deg, var(--sakura), var(--sakura-2));
     color: #fff;
     box-shadow: 0 6px 18px var(--sakura-glow);
@@ -117,6 +156,7 @@
     background: linear-gradient(90deg, var(--ink) 0%, var(--sakura) 100%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
+
   .settings-btn {
     width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line);
     display: inline-flex; align-items: center; justify-content: center;
@@ -148,7 +188,7 @@
   .stat span { font-size: 11px; letter-spacing: .2em; color: var(--ink-3); }
   @keyframes floatUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
-  .main { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 28px 80px; }
+  .main { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 0 28px 40px; width: 100%; flex: 1; }
   .toolbar {
     display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
     padding: 18px 0 28px; position: sticky; top: 62px; z-index: 40;
@@ -174,6 +214,7 @@
     width: 100%; padding: 12px 18px 12px 42px; border-radius: 14px;
     border: 1px solid var(--line); background: var(--card); color: var(--ink);
     font-size: 13.5px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s;
+    font-family: inherit;
   }
   .search input::placeholder { color: var(--ink-3); }
   .search input:focus { border-color: var(--sakura); background: var(--card-hover); box-shadow: 0 0 0 4px var(--sakura-glow); }
@@ -249,7 +290,7 @@
   .card:hover .card-arrow { background: var(--sakura); border-color: var(--sakura); color: #1a0e16; transform: translateX(3px); }
   body[data-m-hover="off"] .card:hover .card-arrow { transform: none; }
 
-  .empty { text-align: center; padding: 100px 24px 60px; color: var(--ink-2); }
+  .empty { text-align: center; padding: 80px 24px 60px; color: var(--ink-2); }
   .empty-mark {
     display: inline-flex; align-items: center; justify-content: center;
     width: 64px; height: 64px; margin: 0 auto 18px;
@@ -264,9 +305,11 @@
 
   .footer {
     position: relative; z-index: 2;
-    padding: 44px 24px 40px;
+    padding: 36px 24px 32px;
     border-top: 1px solid var(--line);
-    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    margin-top: auto;
+    width: 100%;
   }
   .footer-links {
     display: flex; flex-wrap: wrap; justify-content: center;
@@ -394,18 +437,20 @@
   body[data-m-page="off"] .page-transition { display: none !important; }
 
   @media (max-width: 820px) {
-    .nav-inner { padding: 0 18px; height: 56px; }
+    .shelf-header { padding: 12px 16px; }
+    .nav-inner { padding: 0; height: 56px; }
+    .logo { font-size: 16px; }
     .hero { padding: 64px 20px 40px; }
     .hero-title { margin-bottom: 30px; }
     .hero-stats { width: 100%; justify-content: space-around; }
     .stat { padding: 14px 16px; flex: 1; }
     .stat b { font-size: 24px; }
-    .main { padding: 0 18px 60px; }
+    .main { padding: 0 18px 32px; }
     .toolbar { top: 56px; padding: 14px 0 22px; gap: 12px; }
     .search { max-width: 100%; min-width: 100%; order: 3; }
     .grid { grid-template-columns: 1fr; gap: 12px; }
     .card { padding: 20px 18px 16px; }
-    .footer { padding: 32px 18px 30px; }
+    .footer { padding: 28px 18px 24px; }
     .footer-links { gap: 6px 12px; }
     .footer-links a { font-size: 12px; padding: 5px 9px; }
     .settings-drawer { width: 100vw; }
@@ -421,74 +466,78 @@
 <canvas id="sakura-canvas"></canvas>
 <div class="cursor-glow" id="cursorGlow"></div>
 
-<nav class="topnav">
-  <div class="nav-inner">
-    <a class="logo" href="./">
-      <span class="logo-mark" id="logoMark">
+<div id="shelf-view">
+  <header class="shelf-header">
+    <div class="nav-inner">
+      <a class="logo" href="./">
+        <span class="logo-mark" id="logoMark">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 2.4 1.8 4.6 1.6 6.6-.2 2-1 3.8-2.3 5.2-1.3 1.4-2.9 2.4-4.6 2.8-1.7.4-3.4.2-5-.6 1.1-2.3 2.6-4.1 4.4-5.4 1.8-1.3 3.8-2 5.9-2.2-2-.5-3.9-.4-5.6.3-1.7.7-3.1 1.9-4.2 3.4.4-2.4 1.6-4.4 3.5-6C7.6 5.2 9.8 4 12 3.4V2zm0 20c-1.2-2.4-1.8-4.6-1.6-6.6.2-2 1-3.8 2.3-5.2 1.3-1.4 2.9-2.4 4.6-2.8 1.7-.4 3.4-.2 5 .6-1.1 2.3-2.6 4.1-4.4 5.4-1.8 1.3-3.8 2-5.9 2.2 2 .5 3.9.4 5.6-.3 1.7-.7 3.1-1.9 4.2-3.4-.4 2.4-1.6 4.4-3.5 6-1.9 1.7-4.1 2.9-6.3 3.5V22z"/></svg>
+        </span>
+        <span class="logo-text">SakuraNeko</span>
+      </a>
+      <button type="button" class="settings-btn" id="settingsBtn" aria-label="设置" title="设置" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <header class="hero">
+    <h1 class="hero-title">Sakura<em>Neko</em></h1>
+    <div class="hero-stats">
+      <div class="stat"><b id="statTotal">0</b><span>收录</span></div>
+      <div class="stat"><b id="statProject">0</b><span>项目</span></div>
+      <div class="stat"><b id="statBlog">0</b><span>文章</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="project">项目</button>
+        <button class="filter-btn" data-filter="blog">博客</button>
+      </div>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="搜索标题、标签或描述…" autocomplete="off">
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="empty-mark">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 2.4 1.8 4.6 1.6 6.6-.2 2-1 3.8-2.3 5.2-1.3 1.4-2.9 2.4-4.6 2.8-1.7.4-3.4.2-5-.6 1.1-2.3 2.6-4.1 4.4-5.4 1.8-1.3 3.8-2 5.9-2.2-2-.5-3.9-.4-5.6.3-1.7.7-3.1 1.9-4.2 3.4.4-2.4 1.6-4.4 3.5-6C7.6 5.2 9.8 4 12 3.4V2zm0 20c-1.2-2.4-1.8-4.6-1.6-6.6.2-2 1-3.8 2.3-5.2 1.3-1.4 2.9-2.4 4.6-2.8 1.7-.4 3.4-.2 5 .6-1.1 2.3-2.6 4.1-4.4 5.4-1.8 1.3-3.8 2-5.9 2.2 2 .5 3.9.4 5.6-.3 1.7-.7 3.1-1.9 4.2-3.4-.4 2.4-1.6 4.4-3.5 6-1.9 1.7-4.1 2.9-6.3 3.5V22z"/></svg>
-      </span>
-      <span class="logo-text">SakuraNeko</span>
-    </a>
-    <button class="settings-btn" id="settingsBtn" aria-label="设置" title="设置">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </button>
-  </div>
-</nav>
-
-<header class="hero">
-  <h1 class="hero-title">Sakura<em>Neko</em></h1>
-  <div class="hero-stats">
-    <div class="stat"><b id="statTotal">0</b><span>收录</span></div>
-    <div class="stat"><b id="statProject">0</b><span>项目</span></div>
-    <div class="stat"><b id="statBlog">0</b><span>文章</span></div>
-  </div>
-</header>
-
-<main class="main">
-  <div class="toolbar">
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">全部</button>
-      <button class="filter-btn" data-filter="project">项目</button>
-      <button class="filter-btn" data-filter="blog">博客</button>
+      </div>
+      <p>这里还空着</p>
+      <small id="emptyHint"></small>
     </div>
-    <div class="search">
-      <input id="searchInput" type="search" placeholder="搜索标题、标签或描述…" autocomplete="off">
-    </div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>
-    <div class="empty-mark">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.2 2.4 1.8 4.6 1.6 6.6-.2 2-1 3.8-2.3 5.2-1.3 1.4-2.9 2.4-4.6 2.8-1.7.4-3.4.2-5-.6 1.1-2.3 2.6-4.1 4.4-5.4 1.8-1.3 3.8-2 5.9-2.2-2-.5-3.9-.4-5.6.3-1.7.7-3.1 1.9-4.2 3.4.4-2.4 1.6-4.4 3.5-6C7.6 5.2 9.8 4 12 3.4V2zm0 20c-1.2-2.4-1.8-4.6-1.6-6.6.2-2 1-3.8 2.3-5.2 1.3-1.4 2.9-2.4 4.6-2.8 1.7-.4 3.4-.2 5 .6-1.1 2.3-2.6 4.1-4.4 5.4-1.8 1.3-3.8 2-5.9 2.2 2 .5 3.9.4 5.6-.3 1.7-.7 3.1-1.9 4.2-3.4-.4 2.4-1.6 4.4-3.5 6-1.9 1.7-4.1 2.9-6.3 3.5V22z"/></svg>
-    </div>
-    <p>这里还空着</p>
-    <small id="emptyHint"></small>
-  </div>
-</main>
+  </main>
 
-<footer class="footer">
-  <div class="footer-links">
-    <a href="https://github.com/jmgay114514" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.5-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-      <span>GitHub</span>
-    </a>
-    <a href="https://space.bilibili.com/3546727311215345" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 4.3l-1.5-1.5a1 1 0 0 0-1.4 1.4L16.4 5H7.6l1.1-1.1A1 1 0 0 0 7.3 2.5L5.8 4c-2 .5-3.8 2.3-3.8 5v9c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V9c0-2.6-1.8-4.4-3.8-4.7zM8 16.2A1.2 1.2 0 1 1 8 14a1.2 1.2 0 0 1 0 2.2zm8 0A1.2 1.2 0 1 1 16 14a1.2 1.2 0 0 1 0 2.2z"/></svg>
-      <span>Bilibili</span>
-    </a>
-    <a href="mailto:sakuraneko@v.cd">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span>sakuraneko@v.cd</span>
-    </a>
-    <a href="mailto:vsinger66ccff@outlook.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span>vsinger66ccff@outlook.com</span>
-    </a>
-  </div>
-  <div class="footer-copy">Copyright © 2026 SakuraNeko</div>
-</footer>
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/jmgay114514" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.5-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://space.bilibili.com/3546727311215345" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 4.3l-1.5-1.5a1 1 0 0 0-1.4 1.4L16.4 5H7.6l1.1-1.1A1 1 0 0 0 7.3 2.5L5.8 4c-2 .5-3.8 2.3-3.8 5v9c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V9c0-2.6-1.8-4.4-3.8-4.7zM8 16.2A1.2 1.2 0 1 1 8 14a1.2 1.2 0 0 1 0 2.2zm8 0A1.2 1.2 0 1 1 16 14a1.2 1.2 0 0 1 0 2.2z"/></svg>
+        <span>Bilibili</span>
+      </a>
+      <a href="mailto:sakuraneko@v.cd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>sakuraneko@v.cd</span>
+      </a>
+      <a href="mailto:vsinger66ccff@outlook.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>vsinger66ccff@outlook.com</span>
+      </a>
+    </div>
+    <div class="footer-copy">© 2026 SakuraNeko</div>
+  </footer>
+</div>
+
+<div id="reader-view" class="reader" hidden></div>
 
 <div class="page-transition" id="pageTransition"></div>
 
@@ -496,7 +545,7 @@
 <aside class="settings-drawer" id="settingsDrawer">
   <div class="settings-head">
     <h2>设置</h2>
-    <button class="settings-close" id="settingsClose" aria-label="关闭">
+    <button type="button" class="settings-close" id="settingsClose" aria-label="关闭">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
   </div>
@@ -506,9 +555,9 @@
       <div class="settings-option">
         <label>颜色模式</label>
         <div class="segmented" id="themeSeg">
-          <button data-mode="light">浅色</button>
-          <button data-mode="dark">深色</button>
-          <button data-mode="auto">跟随系统</button>
+          <button type="button" data-mode="light">浅色</button>
+          <button type="button" data-mode="dark">深色</button>
+          <button type="button" data-mode="auto">跟随系统</button>
         </div>
       </div>
     </div>
@@ -516,31 +565,31 @@
       <div class="settings-title">动效</div>
       <div class="settings-option">
         <label for="motionMasterSwitch">动效总开关</label>
-        <button class="switch" id="motionMasterSwitch" role="switch"></button>
+        <button type="button" class="switch" id="motionMasterSwitch" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>樱花飘落</label>
-        <button class="switch" data-motion="sakura" role="switch"></button>
+        <button type="button" class="switch" data-motion="sakura" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>光标光晕</label>
-        <button class="switch" data-motion="cursor" role="switch"></button>
+        <button type="button" class="switch" data-motion="cursor" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>卡片入场</label>
-        <button class="switch" data-motion="cards" role="switch"></button>
+        <button type="button" class="switch" data-motion="cards" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>悬停微动效</label>
-        <button class="switch" data-motion="hover" role="switch"></button>
+        <button type="button" class="switch" data-motion="hover" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>页面切换过渡</label>
-        <button class="switch" data-motion="page" role="switch"></button>
+        <button type="button" class="switch" data-motion="page" role="switch"></button>
       </div>
       <div class="settings-option sub">
         <label>数字滚动</label>
-        <button class="switch" data-motion="count" role="switch"></button>
+        <button type="button" class="switch" data-motion="count" role="switch"></button>
       </div>
     </div>
   </div>
@@ -604,6 +653,9 @@
     query: '',
   };
 
+  let settingsOpen = false;
+  let settingsBodyLocked = false;
+
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
@@ -656,10 +708,11 @@
     document.body.dataset.mPage = master && m.page ? 'on' : 'off';
     document.body.dataset.mCount = master && m.count ? 'on' : 'off';
 
-    $$('.segmented button').forEach(b => b.classList.toggle('active', b.dataset.mode === prefs.themeMode));
+    $$('.segmented button').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.mode === prefs.themeMode);
+    });
 
-    const masterSwitch = $('#motionMasterSwitch');
-    updateSwitch(masterSwitch, master);
+    updateSwitch($('#motionMasterSwitch'), master);
 
     $$('.switch[data-motion]').forEach(function (btn) {
       const key = btn.dataset.motion;
@@ -667,7 +720,7 @@
     });
 
     if (!master || !m.cards) {
-      $$('.card').forEach(c => c.classList.add('in'));
+      $$('.card').forEach(function (c) { c.classList.add('in'); });
     }
 
     savePrefs();
@@ -824,13 +877,16 @@
   }
 
   function writeCache(items) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), user: GH_USER, repo: GH_REPO, branch: GH_BRANCH, items })); } catch (e) {}
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), user: GH_USER, repo: GH_REPO, branch: GH_BRANCH, items: items }));
+    } catch (e) {}
   }
 
   function ghApi(path) {
     const url = 'https://api.github.com/repos/' + encodeURIComponent(GH_USER) + '/' + encodeURIComponent(GH_REPO) +
                 '/contents/' + path + '?ref=' + encodeURIComponent(GH_BRANCH);
     return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (res) {
+      if (res.status === 404) return [];
       if (!res.ok) throw new Error('GitHub API ' + res.status);
       return res.json();
     });
@@ -850,17 +906,17 @@
     const files = await ghApi(encodeURIComponent(dirName));
     if (!Array.isArray(files)) return null;
 
-    const html = files.filter(f => f.type === 'file' && /\.(html?|htm)$/i.test(f.name));
-    const texts = files.filter(f => f.type === 'file' && /\.(txt|md|markdown)$/i.test(f.name));
+    const html = files.filter(function (f) { return f.type === 'file' && /\.(html?|htm)$/i.test(f.name); });
+    const texts = files.filter(function (f) { return f.type === 'file' && /\.(txt|md|markdown)$/i.test(f.name); });
     if (!html.length && !texts.length) return null;
 
     const type = html.length ? 'project' : 'blog';
     const entry = type === 'project'
-      ? (html.find(f => /^index\.html?$/i.test(f.name)) || html[0])
-      : (texts.find(f => /^readme\.(md|markdown|txt)$/i.test(f.name)) || texts[0]);
+      ? (html.find(function (f) { return /^index\.html?$/i.test(f.name); }) || html[0])
+      : (texts.find(function (f) { return /^readme\.(md|markdown|txt)$/i.test(f.name); }) || texts[0]);
 
     let meta = {};
-    const metaFile = files.find(f => f.name === 'meta.json');
+    const metaFile = files.find(function (f) { return f.name === 'meta.json'; });
     if (metaFile && metaFile.download_url) {
       try {
         const r = await fetch(metaFile.download_url);
@@ -870,7 +926,7 @@
 
     let description = typeof meta.description === 'string' ? meta.description : '';
     if (!description && texts.length) {
-      const readme = texts.find(f => /^readme\.(md|markdown|txt)$/i.test(f.name)) || texts[0];
+      const readme = texts.find(function (f) { return /^readme\.(md|markdown|txt)$/i.test(f.name); }) || texts[0];
       if (readme && readme.download_url) {
         try {
           const r = await fetch(readme.download_url);
@@ -882,10 +938,10 @@
     return {
       folder: dirName,
       title: typeof meta.title === 'string' && meta.title ? meta.title : dirName,
-      type,
+      type: type,
       entry: entry.name,
       entryPath: dirName + '/' + entry.name,
-      description,
+      description: description,
       tags: Array.isArray(meta.tags) ? meta.tags.map(String) : [],
       fileCount: html.length + texts.length,
       mtime: 0,
@@ -900,10 +956,10 @@
     if (!Array.isArray(root)) throw new Error('返回异常');
 
     const dirs = root
-      .filter(item => item.type === 'dir')
-      .filter(item => item.name[0] !== '.')
-      .filter(item => SKIP_DIRS.indexOf(item.name.toLowerCase()) === -1)
-      .map(item => item.name);
+      .filter(function (item) { return item.type === 'dir'; })
+      .filter(function (item) { return item.name[0] !== '.'; })
+      .filter(function (item) { return SKIP_DIRS.indexOf(item.name.toLowerCase()) === -1; })
+      .map(function (item) { return item.name; });
 
     const results = [];
     let idx = 0;
@@ -926,12 +982,13 @@
     const folder = String(raw.folder || '').trim();
     if (!folder) return null;
     const type = raw.type === 'blog' ? 'blog' : 'project';
+    const entry = String(raw.entry || (type === 'project' ? 'index.html' : 'README.md'));
     return {
-      folder,
+      folder: folder,
       title: String(raw.title || folder),
-      type,
-      entry: String(raw.entry || (type === 'project' ? 'index.html' : 'README.md')),
-      entryPath: folder + '/' + String(raw.entry || (type === 'project' ? 'index.html' : 'README.md')),
+      type: type,
+      entry: entry,
+      entryPath: folder + '/' + entry,
       description: String(raw.description || ''),
       tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
       fileCount: Number(raw.fileCount) || 0,
@@ -948,34 +1005,51 @@
     });
   }
 
+  function updateStats() {
+    const total = state.items.length;
+    const proj = state.items.filter(function (x) { return x.type === 'project'; }).length;
+    countUp($('#statTotal'), total);
+    countUp($('#statProject'), proj);
+    countUp($('#statBlog'), total - proj);
+  }
+
+  function showFatal(msg) {
+    $('#grid').innerHTML = '';
+    const empty = $('#empty');
+    empty.hidden = false;
+    const p = empty.querySelector('p');
+    if (p) p.textContent = '加载失败';
+    $('#emptyHint').innerHTML = msg;
+  }
+
   function loadData() {
     const hasGH = GH_USER && GH_REPO;
     const task = hasGH
-      ? scanGitHub().then(items => ({ source: 'github', items })).catch(() =>
-          scanJson().then(items => ({ source: 'json', items })).catch(() => ({ source: 'none', items: [] }))
-        )
-      : scanJson().then(items => ({ source: 'json', items })).catch(() => ({ source: 'none', items: [] }));
+      ? scanGitHub().then(function (items) { return { source: 'github', items: items }; }).catch(function () {
+          return scanJson().then(function (items) { return { source: 'json', items: items }; }).catch(function () {
+            return { source: 'none', items: [] };
+          });
+        })
+      : scanJson().then(function (items) { return { source: 'json', items: items }; }).catch(function () {
+          return { source: 'none', items: [] };
+        });
 
     task.then(function (result) {
       state.items = result.items;
       document.body.dataset.source = result.source;
       updateStats();
-      renderGrid();
-      if (result.source === 'none') {
-        $('#emptyHint').innerHTML =
-          '没有拿到数据。<br>' +
-          'GitHub Pages：确认仓库名与用户名填写正确，仓库至少有一个子文件夹。<br>' +
-          '其他静态托管：放一个 data.json 手动列出条目。';
-      }
-    });
-  }
 
-  function updateStats() {
-    const total = state.items.length;
-    const proj = state.items.filter(x => x.type === 'project').length;
-    countUp($('#statTotal'), total);
-    countUp($('#statProject'), proj);
-    countUp($('#statBlog'), total - proj);
+      if (result.source === 'none') {
+        showFatal(
+          '无法读取数据。<br>' +
+          'GitHub Pages：确认 index.html 顶部的 <code>GH_USER</code> 和 <code>GH_REPO</code> 正确，且仓库里至少有一个含 <code>index.html</code> 或 <code>.md</code> 的子文件夹。<br>' +
+          '其他静态托管：在根目录放置 <code>data.json</code> 并列出条目。'
+        );
+        return;
+      }
+
+      renderGrid();
+    });
   }
 
   const ICON_PROJECT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>';
@@ -987,9 +1061,13 @@
     const typeLabel = item.type === 'project' ? 'PROJECT' : 'BLOG';
     const date = fmtDate(item.mtime);
     const tagsHtml = item.tags && item.tags.length
-      ? '<div class="card-tags">' + item.tags.map(t => '<span class="card-tag">' + escapeHtml(t) + '</span>').join('') + '</div>'
+      ? '<div class="card-tags">' + item.tags.map(function (t) {
+          return '<span class="card-tag">' + escapeHtml(t) + '</span>';
+        }).join('') + '</div>'
       : '';
-    const descHtml = item.description ? '<p class="card-desc">' + escapeHtml(item.description) + '</p>' : '<p class="card-desc"></p>';
+    const descHtml = item.description
+      ? '<p class="card-desc">' + escapeHtml(item.description) + '</p>'
+      : '<p class="card-desc"></p>';
 
     return '<article class="card" data-type="' + item.type + '" data-folder="' + escapeHtml(item.folder) + '">' +
       '<div class="card-head">' +
@@ -1020,10 +1098,16 @@
     if (!list.length) {
       grid.innerHTML = '';
       empty.hidden = false;
+      const p = empty.querySelector('p');
+
       if (!state.items.length) {
-        empty.querySelector('p').textContent = '这里还空着';
+        if (p) p.textContent = '这里还空着';
+        hint.innerHTML = '在仓库根目录新建文件夹，放入 <code>index.html</code> 会出现在项目板块；<br>放入 <code>README.md</code> 或 <code>.txt</code> 会出现在博客板块。';
+      } else if (!q && state.filter !== 'all') {
+        if (p) p.textContent = '这个分类下还没有内容';
+        hint.textContent = '切换到「全部」查看其他内容。';
       } else {
-        empty.querySelector('p').textContent = '没有找到匹配的内容';
+        if (p) p.textContent = '没有找到匹配的内容';
         hint.textContent = '换个关键词或筛选条件试试。';
       }
       return;
@@ -1033,7 +1117,7 @@
     grid.innerHTML = list.map(cardHtml).join('');
 
     if (!prefs.motionMaster || !prefs.motion.cards) {
-      $$('#grid .card').forEach(c => c.classList.add('in'));
+      $$('#grid .card').forEach(function (c) { c.classList.add('in'); });
     } else {
       requestAnimationFrame(observeCards);
     }
@@ -1042,18 +1126,18 @@
   let io = null;
   function observeCards() {
     const cards = $$('#grid .card');
-    if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); return; }
+    if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('in'); }); return; }
     if (io) io.disconnect();
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry, i) {
         if (entry.isIntersecting) {
           const el = entry.target;
-          setTimeout(() => el.classList.add('in'), Math.min(i * 40, 240));
+          setTimeout(function () { el.classList.add('in'); }, Math.min(i * 40, 240));
           io.unobserve(el);
         }
       });
     }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
-    cards.forEach(c => io.observe(c));
+    cards.forEach(function (c) { io.observe(c); });
   }
 
   function navigateWithTransition(url) {
@@ -1069,7 +1153,7 @@
     const card = e.target.closest('.card');
     if (!card) return;
     const folder = card.dataset.folder;
-    const item = state.items.find(x => x.folder === folder);
+    const item = state.items.find(function (x) { return x.folder === folder; });
     if (!item) return;
 
     if (item.type === 'project') {
@@ -1082,13 +1166,46 @@
     }
   }
 
-  function openSettings() {
-    $('#settingsDrawer').classList.add('open');
-    $('#settingsOverlay').classList.add('open');
+  function lockScroll() {
+    if (settingsBodyLocked) return;
+    settingsBodyLocked = true;
+    document.body.style.overflow = 'hidden';
   }
+
+  function unlockScroll() {
+    if (!settingsBodyLocked) return;
+    settingsBodyLocked = false;
+    document.body.style.overflow = '';
+  }
+
+  function openSettings() {
+    if (settingsOpen) return;
+    settingsOpen = true;
+
+    const drawer = $('#settingsDrawer');
+    const overlay = $('#settingsOverlay');
+    const btn = $('#settingsBtn');
+
+    if (drawer) drawer.classList.add('open');
+    if (overlay) overlay.classList.add('open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+
+    lockScroll();
+  }
+
   function closeSettings() {
-    $('#settingsDrawer').classList.remove('open');
-    $('#settingsOverlay').classList.remove('open');
+    if (!settingsOpen) return;
+    settingsOpen = false;
+
+    const drawer = $('#settingsDrawer');
+    const overlay = $('#settingsOverlay');
+    const btn = $('#settingsBtn');
+
+    if (drawer) drawer.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+
+    unlockScroll();
   }
 
   function detectFavicon() {
@@ -1099,7 +1216,7 @@
         if (done) return;
         done = true;
         resolve(false);
-      }, 2000);
+      }, 1500);
       img.onload = function () {
         if (done) return;
         done = true;
@@ -1135,7 +1252,7 @@
     $('#filters').addEventListener('click', function (e) {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      $$('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      $$('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
       state.filter = btn.dataset.filter;
       renderGrid();
     });
@@ -1144,13 +1261,14 @@
     $('#searchInput').addEventListener('input', function (e) {
       const v = e.target.value;
       clearTimeout(timer);
-      timer = setTimeout(() => { state.query = v; renderGrid(); }, 140);
+      timer = setTimeout(function () { state.query = v; renderGrid(); }, 140);
     });
 
     $('#grid').addEventListener('click', onCardClick);
 
     document.querySelectorAll('a[href="./"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
+        if (a.target === '_blank') return;
         e.preventDefault();
         navigateWithTransition('./');
       });
@@ -1165,9 +1283,20 @@
       if (e.key === 'Escape') closeSettings();
     });
 
-    $('#settingsBtn').addEventListener('click', openSettings);
-    $('#settingsClose').addEventListener('click', closeSettings);
-    $('#settingsOverlay').addEventListener('click', closeSettings);
+    $('#settingsBtn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      openSettings();
+    });
+
+    $('#settingsClose').addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeSettings();
+    });
+
+    $('#settingsOverlay').addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeSettings();
+    });
 
     $('#themeSeg').addEventListener('click', function (e) {
       const btn = e.target.closest('button[data-mode]');
@@ -1204,7 +1333,10 @@
   loadData();
 
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) document.body.classList.remove('leaving');
+    if (e.persisted) {
+      document.body.classList.remove('leaving');
+      closeSettings();
+    }
   });
 })();
 </script>
