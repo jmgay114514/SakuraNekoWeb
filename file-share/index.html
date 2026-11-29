@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SakuraNeko资源站</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root {
+    color-scheme: light dark;
+
+    --bg: #eef2f7;
+    --wallpaper-overlay: rgba(248, 250, 253, 0.42);
+    --wallpaper-overlay-2: rgba(238, 242, 247, 0.6);
+
+    --glass: rgba(255, 255, 255, 0.48);
+    --glass-hover: rgba(255, 255, 255, 0.68);
+    --glass-strong: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-border-hover: rgba(255, 255, 255, 0.92);
+    --glass-highlight: rgba(255, 255, 255, 0.95);
+    --glass-inner: rgba(255, 255, 255, 0.4);
+    --glass-shadow: rgba(30, 41, 59, 0.08);
+    --glass-shadow-hover: rgba(30, 41, 59, 0.14);
+
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #94a3b8;
+
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --accent-border: rgba(37, 99, 235, 0.35);
+
+    --dir-icon-bg: rgba(217, 119, 6, 0.1);
+    --dir-icon: #d97706;
+    --dir-tag-bg: rgba(217, 119, 6, 0.1);
+    --dir-tag-text: #b45309;
+
+    --tag-bg: rgba(15, 23, 42, 0.06);
+    --tag-text: #334155;
+
+    --link-tag-bg: rgba(139, 92, 246, 0.12);
+    --link-tag-text: #7c3aed;
+    --link-icon: #8b5cf6;
+
+    --divider: rgba(15, 23, 42, 0.06);
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --ease: cubic-bezier(0.22, 0.68, 0.32, 1);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --wallpaper-url: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0d12;
+      --wallpaper-overlay: rgba(10, 13, 18, 0.66);
+      --wallpaper-overlay-2: rgba(10, 13, 18, 0.82);
+
+      --glass: rgba(24, 28, 36, 0.48);
+      --glass-hover: rgba(32, 37, 46, 0.66);
+      --glass-strong: rgba(24, 28, 36, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-hover: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.1);
+      --glass-inner: rgba(255, 255, 255, 0.04);
+      --glass-shadow: rgba(0, 0, 0, 0.35);
+      --glass-shadow-hover: rgba(0, 0, 0, 0.5);
+
+      --text: #e6edf3;
+      --text-2: #8b949e;
+      --text-3: #6e7681;
+
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.12);
+      --accent-border: rgba(88, 166, 255, 0.35);
+
+      --dir-icon-bg: rgba(251, 191, 36, 0.12);
+      --dir-icon: #fbbf24;
+      --dir-tag-bg: rgba(251, 191, 36, 0.14);
+      --dir-tag-text: #fcd34d;
+
+      --tag-bg: rgba(255, 255, 255, 0.06);
+      --tag-text: #b1bac4;
+
+      --link-tag-bg: rgba(167, 139, 250, 0.14);
+      --link-tag-text: #c4b5fd;
+      --link-icon: #a78bfa;
+
+      --divider: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { min-height: 100%; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, var(--wallpaper-overlay) 0%, var(--wallpaper-overlay-2) 100%),
+      var(--wallpaper-url);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--tag-bg);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-3); background-clip: padding-box; }
+
+  .app {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: pageIn 0.7s var(--ease) both;
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .glass {
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      inset 0 -1px 0 0 var(--glass-inner),
+      0 4px 24px -6px var(--glass-shadow);
+    overflow: hidden;
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 100% 40% at 50% -10%,
+      rgba(255, 255, 255, 0.35),
+      transparent 60%
+    );
+    opacity: 0.9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .glass::before {
+      background: radial-gradient(
+        ellipse 100% 40% at 50% -10%,
+        rgba(255, 255, 255, 0.08),
+        transparent 60%
+      );
+    }
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-radius: 0;
+    animation: slideDown 0.6s var(--ease) both;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .brand {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .search {
+    flex: 1;
+    min-width: 0;
+    max-width: 440px;
+    margin-left: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .search input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+    outline: none;
+    transition: all 0.22s var(--ease);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .search input::placeholder { color: var(--text-3); }
+
+  .search input:focus {
+    background: var(--glass-hover);
+    border-color: var(--accent-border);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateY(-58%);
+    border: 2px solid var(--text-3);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: border-color 0.22s;
+  }
+
+  .search::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    width: 5px;
+    height: 2px;
+    margin-top: 4px;
+    background: var(--text-3);
+    border-radius: 2px;
+    transform: rotate(45deg);
+    transform-origin: left center;
+    pointer-events: none;
+    transition: background 0.22s;
+  }
+
+  .search:focus-within::before { border-color: var(--accent); }
+  .search:focus-within::after { background: var(--accent); }
+
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 32px 64px;
+  }
+
+  .path-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 6px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s 0.12s var(--ease) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .crumb {
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  .crumb:hover { color: var(--accent); }
+
+  .crumb.current {
+    color: var(--text);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  .crumb.current:hover { color: var(--text); }
+
+  .crumb-sep {
+    color: var(--text-3);
+    font-weight: 300;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .path-count {
+    font-size: 13px;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 22px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    animation: rowIn 0.55s var(--ease) both;
+    transition: all 0.25s var(--ease);
+  }
+
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .file-row:hover {
+    background: var(--glass-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      inset 0 -1px 0 0 var(--glass-inner),
+      0 10px 32px -8px var(--glass-shadow-hover),
+      0 0 0 1px var(--accent-border);
+    transform: translateY(-1px);
+  }
+
+  .file-row:active {
+    transform: translateY(0);
+  }
+
+  .file-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s var(--ease), background 0.25s;
+  }
+
+  .file-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .file-row:hover .file-icon {
+    transform: scale(1.06);
+  }
+
+  .file-row[data-type="dir"] .file-icon {
+    background: var(--dir-icon-bg);
+    color: var(--dir-icon);
+  }
+
+  .file-row[data-type="link"] .file-icon {
+    background: var(--link-tag-bg);
+    color: var(--link-icon);
+  }
+
+  .file-info {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .file-name {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
+  }
+
+  .file-row:hover .file-name { color: var(--accent); }
+
+  .file-row[data-type="dir"]:hover .file-name { color: var(--dir-icon); }
+
+  .file-row[data-type="link"]:hover .file-name { color: var(--link-icon); }
+
+  .file-desc {
+    font-size: 13px;
+    color: var(--text-3);
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 3px;
+  }
+
+  .file-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .file-tag {
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--tag-text);
+    background: var(--tag-bg);
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .file-row[data-type="dir"] .file-tag {
+    color: var(--dir-tag-text);
+    background: var(--dir-tag-bg);
+  }
+
+  .file-row[data-type="link"] .file-tag {
+    color: var(--link-tag-text);
+    background: var(--link-tag-bg);
+  }
+
+  .file-size {
+    font-size: 13px;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+    min-width: 64px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .file-arrow {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    position: relative;
+    z-index: 1;
+    transition: color 0.22s, transform 0.3s var(--ease);
+  }
+
+  .file-arrow svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .file-row:hover .file-arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  .file-row[data-type="dir"]:hover .file-arrow {
+    color: var(--dir-icon);
+  }
+
+  .file-row[data-type="link"]:hover .file-arrow {
+    color: var(--link-icon);
+    transform: translate(2px, -2px);
+  }
+
+  .empty {
+    padding: 80px 24px 60px;
+    text-align: center;
+    color: var(--text-3);
+    border-radius: var(--radius);
+    animation: fadeUp 0.6s var(--ease) both;
+  }
+
+  .empty p {
+    font-size: 15px;
+    color: var(--text-2);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .empty small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .empty code {
+    padding: 1px 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    background: var(--tag-bg);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+  }
+
+  .loading {
+    padding: 80px 24px;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 14px;
+    border-radius: var(--radius);
+  }
+
+  .loading::after {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: 18px auto 0;
+    border: 2px solid var(--tag-bg);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .footer {
+    padding: 24px 32px 32px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-3);
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--divider);
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .announcement {
+    position: fixed;
+    top: 88px;
+    right: 28px;
+    z-index: 100;
+    width: min(380px, calc(100vw - 32px));
+    border-radius: var(--radius);
+    transform: translateX(calc(100% + 40px));
+    opacity: 0;
+    transition: transform 0.55s var(--ease), opacity 0.4s;
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      0 20px 60px -10px var(--glass-shadow-hover);
+  }
+
+  .announcement.show {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .announcement-inner {
+    padding: 18px 22px 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .announcement-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+    padding-right: 20px;
+  }
+
+  .announcement-title::before {
+    content: "";
+    width: 3px;
+    height: 13px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .announcement-content {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .announcement-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--link-icon));
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .announcement-progress.run {
+    animation: progressShrink 3s linear forwards;
+  }
+
+  @keyframes progressShrink {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+
+  .announcement-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-3);
+    border-radius: 7px;
+    font-size: 18px;
+    line-height: 1;
+    z-index: 2;
+    transition: color 0.18s, background 0.18s;
+  }
+
+  .announcement-close:hover {
+    color: var(--text);
+    background: var(--tag-bg);
+  }
+
+  @media (max-width: 720px) {
+    .topbar {
+      padding: 12px 16px;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 15.5px;
+    }
+
+    .search {
+      max-width: none;
+    }
+
+    .search input {
+      padding: 8px 12px 8px 34px;
+      font-size: 13px;
+    }
+
+    .search::before {
+      left: 13px;
+      width: 10px;
+      height: 10px;
+    }
+
+    .search::after {
+      left: 21px;
+    }
+
+    .main {
+      padding: 20px 14px 40px;
+    }
+
+    .path-bar {
+      padding: 0 2px;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      gap: 8px;
+    }
+
+    .path-count {
+      font-size: 12px;
+    }
+
+    .file-row {
+      padding: 13px 14px;
+      gap: 12px;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .file-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .file-name {
+      font-size: 14.5px;
+    }
+
+    .file-desc {
+      display: none;
+    }
+
+    .file-meta {
+      gap: 8px;
+    }
+
+    .file-size {
+      min-width: auto;
+      font-size: 12px;
+    }
+
+    .file-tag {
+      padding: 2px 8px;
+      font-size: 10.5px;
+    }
+
+    .file-arrow {
+      display: none;
+    }
+
+    .footer {
+      padding: 20px 16px 24px;
+    }
+
+    .announcement {
+      top: auto;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      width: auto;
+      transform: translateY(calc(100% + 40px));
+    }
+
+    .announcement.show {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar glass">
+    <div class="brand" id="brandHome">SakuraNeko资源站</div>
+    <div class="search">
+      <input type="text" id="searchInput" placeholder="搜索文件" autocomplete="off" spellcheck="false">
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="path-bar">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="路径"></nav>
+      <span class="path-count" id="fileCount">0 项</span>
+    </div>
+    <div id="mainArea">
+      <div class="loading glass">正在加载文件列表</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 SakuraNeko</p>
+  </footer>
+</div>
+
+<div class="announcement glass" id="announcement" hidden>
+  <button class="announcement-close" id="annClose" aria-label="关闭">×</button>
+  <div class="announcement-inner">
+    <div class="announcement-title" id="annTitle">公告</div>
+    <div class="announcement-content" id="annContent"></div>
+  </div>
+  <div class="announcement-progress" id="annProgress"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const GH_USER = 'jmgay114514';
+  const GH_REPO = 'NekoSakuraWeb';
+  const GH_BRANCH = 'main';
+  const FILES_DIR = 'files';
+  const CACHE_PREFIX = 'sakuraneko-dir-cache-v4';
+  const CACHE_TTL = 5 * 60 * 1000;
+  const ANN_DURATION = 3000;
+
+  const $ = s => document.querySelector(s);
+
+  const ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+  const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  const ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const ICON_EXTERNAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>';
+
+  const state = {
+    path: [],
+    items: [],
+    externalItems: [],
+    query: '',
+    annTimer: null,
+  };
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function formatSize(bytes) {
+    const n = Number(bytes);
+    if (!n || n <= 0) return '';
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    let i = 0;
+    let v = n;
+    while (v >= 1024 && i < units.length - 1) {
+      v /= 1024;
+      i++;
+    }
+    const fixed = v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : Math.round(v);
+    return fixed + ' ' + units[i];
+  }
+
+  function extOf(name) {
+    const dot = String(name).lastIndexOf('.');
+    if (dot === -1 || dot === name.length - 1) return 'FILE';
+    return name.slice(dot + 1).toUpperCase().slice(0, 6);
+  }
+
+  function loadWallpaper() {
+    const test = new Image();
+    test.onload = function () {
+      document.documentElement.style.setProperty('--wallpaper-url', 'url("' + test.src + '")');
+    };
+    test.onerror = function () {
+      if (test.src.indexOf('wallpaper.jpg') !== -1) {
+        test.src = 'wallpaper.png';
+      }
+    };
+    test.src = 'wallpaper.jpg';
+  }
+
+  function ghApi(pathSegments) {
+    const encoded = pathSegments.map(encodeURIComponent).join('/');
+    const url = 'https://api.github.com/repos/' + encodeURIComponent(GH_USER) + '/' + encodeURIComponent(GH_REPO) +
+                '/contents/' + encoded + '?ref=' + encodeURIComponent(GH_BRANCH);
+    return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (res) {
+      if (res.status === 404) return [];
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      return res.json();
+    });
+  }
+
+  function getCacheKey(pathArr) {
+    return CACHE_PREFIX + ':' + pathArr.join('/');
+  }
+
+  function readCache(pathArr) {
+    try {
+      const raw = localStorage.getItem(getCacheKey(pathArr));
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || Date.now() - obj.ts > CACHE_TTL) return null;
+      if (obj.user !== GH_USER || obj.repo !== GH_REPO) return null;
+      return Array.isArray(obj.items) ? obj.items : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCache(pathArr, items) {
+    try {
+      localStorage.setItem(getCacheKey(pathArr), JSON.stringify({
+        ts: Date.now(),
+        user: GH_USER,
+        repo: GH_REPO,
+        items: items
+      }));
+    } catch (e) {}
+  }
+
+  async function loadDir(pathArr) {
+    const cached = readCache(pathArr);
+    if (cached) return cached;
+
+    const segments = [FILES_DIR].concat(pathArr);
+    const raw = await ghApi(segments);
+    if (!Array.isArray(raw)) return [];
+
+    const items = raw
+      .filter(function (f) { return f.name !== '.gitkeep'; })
+      .map(function (f) {
+        if (f.type === 'dir') {
+          return {
+            name: f.name,
+            type: 'dir',
+            tag: 'FOLDER',
+            size: '',
+            url: '',
+            desc: '',
+          };
+        }
+        return {
+          name: f.name,
+          type: 'file',
+          tag: extOf(f.name),
+          size: formatSize(f.size),
+          url: f.download_url,
+          desc: '',
+        };
+      });
+
+    items.sort(function (a, b) {
+      if (a.type === 'dir' && b.type !== 'dir') return -1;
+      if (a.type !== 'dir' && b.type === 'dir') return 1;
+      return a.name.localeCompare(b.name, 'zh-Hans-CN');
+    });
+
+    writeCache(pathArr, items);
+    return items;
+  }
+
+  async function loadExternal() {
+    try {
+      const res = await fetch('external.json', { cache: 'no-store' });
+      if (!res.ok) return [];
+      const data = await res.json();
+      if (!Array.isArray(data)) return [];
+      return data
+        .filter(function (e) { return e && e.name && e.url; })
+        .map(function (e) {
+          return {
+            name: String(e.name),
+            type: 'link',
+            tag: String(e.tag || 'LINK'),
+            size: String(e.size || ''),
+            url: String(e.url),
+            desc: String(e.description || ''),
+          };
+        });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderBreadcrumb() {
+    const nav = $('#breadcrumb');
+    const parts = [];
+
+    if (!state.path.length) {
+      parts.push('<span class="crumb current">SakuraNeko资源站</span>');
+    } else {
+      parts.push('<a class="crumb" href="#" data-depth="0">SakuraNeko资源站</a>');
+      state.path.forEach(function (segment, i) {
+        parts.push('<span class="crumb-sep">/</span>');
+        const isLast = i === state.path.length - 1;
+        if (isLast) {
+          parts.push('<span class="crumb current">' + escapeHtml(segment) + '</span>');
+        } else {
+          parts.push('<a class="crumb" href="#" data-depth="' + (i + 1) + '">' + escapeHtml(segment) + '</a>');
+        }
+      });
+    }
+
+    nav.innerHTML = parts.join('');
+  }
+
+  function rowHtml(item, idx) {
+    const type = item.type;
+    const icon = type === 'dir' ? ICON_FOLDER : type === 'link' ? ICON_LINK : ICON_FILE;
+    const arrow = type === 'link' ? ICON_EXTERNAL : ICON_ARROW;
+    const delay = Math.min(idx * 45, 450);
+
+    return '<div class="file-row glass" data-type="' + type +
+      '" data-name="' + escapeHtml(item.name) +
+      '" data-url="' + escapeHtml(item.url) +
+      '" style="animation-delay:' + delay + 'ms">' +
+      '<div class="file-icon">' + icon + '</div>' +
+      '<div class="file-info">' +
+        '<div class="file-name">' + escapeHtml(item.name) + '</div>' +
+        (item.desc ? '<div class="file-desc">' + escapeHtml(item.desc) + '</div>' : '') +
+      '</div>' +
+      '<div class="file-meta">' +
+        '<span class="file-tag">' + escapeHtml(item.tag) + '</span>' +
+        (item.size ? '<span class="file-size">' + escapeHtml(item.size) + '</span>' : '') +
+      '</div>' +
+      '<div class="file-arrow">' + arrow + '</div>' +
+    '</div>';
+  }
+
+  function render() {
+    const area = $('#mainArea');
+    const count = $('#fileCount');
+    const q = state.query.trim().toLowerCase();
+
+    renderBreadcrumb();
+
+    let displayItems = state.items.slice();
+
+    if (!state.path.length && state.externalItems.length) {
+      displayItems = state.externalItems.concat(displayItems);
+    }
+
+    const filtered = q
+      ? displayItems.filter(function (it) { return it.name.toLowerCase().indexOf(q) !== -1; })
+      : displayItems;
+
+    count.textContent = filtered.length + ' 项';
+
+    if (!displayItems.length) {
+      area.innerHTML =
+        '<div class="empty glass">' +
+          '<p>这里还空着</p>' +
+          '<small>把文件或文件夹放进 <code>files/' +
+          (state.path.length ? escapeHtml(state.path.join('/')) + '/' : '') +
+          '</code>，或在根目录的 <code>external.json</code> 里添加外链。</small>' +
+        '</div>';
+      return;
+    }
+
+    if (!filtered.length) {
+      area.innerHTML =
+        '<div class="empty glass">' +
+          '<p>没有匹配的文件</p>' +
+          '<small>换个关键词试试。</small>' +
+        '</div>';
+      return;
+    }
+
+    area.innerHTML = '<div class="file-list">' + filtered.map(rowHtml).join('') + '</div>';
+
+    area.querySelectorAll('.file-row').forEach(function (row) {
+      row.addEventListener('click', function () {
+        const type = row.dataset.type;
+        const url = row.dataset.url;
+        const name = row.dataset.name;
+
+        if (type === 'dir') {
+          navigateTo(state.path.concat([name]));
+          return;
+        }
+
+        if (!url) return;
+
+        if (type === 'link') {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        } else {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      });
+    });
+  }
+
+  async function navigateTo(pathArr) {
+    state.path = pathArr;
+    state.query = '';
+    $('#searchInput').value = '';
+
+    const area = $('#mainArea');
+    area.innerHTML = '<div class="loading glass">正在加载</div>';
+
+    try {
+      const items = await loadDir(pathArr);
+      state.items = items;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      renderBreadcrumb();
+      $('#fileCount').textContent = '0 项';
+      area.innerHTML =
+        '<div class="empty glass">' +
+          '<p>加载失败</p>' +
+          '<small>' + escapeHtml(e.message || '未知错误') +
+          '<br>请确认该路径在仓库中存在。</small>' +
+        '</div>';
+    }
+  }
+
+  function bindEvents() {
+    let timer = null;
+    $('#searchInput').addEventListener('input', function (e) {
+      const v = e.target.value;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        state.query = v;
+        render();
+      }, 120);
+    });
+
+    $('#breadcrumb').addEventListener('click', function (e) {
+      const link = e.target.closest('a.crumb');
+      if (!link) return;
+      e.preventDefault();
+      const depth = Number(link.dataset.depth);
+      if (isNaN(depth)) return;
+      if (depth === state.path.length) return;
+      navigateTo(state.path.slice(0, depth));
+    });
+
+    $('#brandHome').addEventListener('click', function () {
+      if (!state.path.length) return;
+      navigateTo([]);
+    });
+
+    $('#annClose').addEventListener('click', closeAnnouncement);
+  }
+
+  function openAnnouncement(data) {
+    if (!data || !data.content) return;
+
+    $('#annTitle').textContent = String(data.title || '公告');
+    $('#annContent').textContent = String(data.content);
+
+    const el = $('#announcement');
+    el.hidden = false;
+
+    requestAnimationFrame(function () {
+      el.classList.add('show');
+      const bar = $('#annProgress');
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+      bar.classList.add('run');
+    });
+
+    state.annTimer = setTimeout(closeAnnouncement, ANN_DURATION);
+  }
+
+  function closeAnnouncement() {
+    clearTimeout(state.annTimer);
+    state.annTimer = null;
+
+    const el = $('#announcement');
+    if (!el || el.hidden) return;
+
+    el.classList.remove('show');
+    setTimeout(function () {
+      el.hidden = true;
+      const bar = $('#annProgress');
+      if (bar) bar.classList.remove('run');
+    }, 500);
+  }
+
+  function loadAnnouncement() {
+    fetch('announcement.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && data.content) openAnnouncement(data);
+      })
+      .catch(function () {});
+  }
+
+  async function init() {
+    bindEvents();
+    loadWallpaper();
+    loadAnnouncement();
+
+    state.externalItems = await loadExternal();
+    await navigateTo([]);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
